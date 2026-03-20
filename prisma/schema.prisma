@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Job Analysis History Model
+model JobAnalysis {
+  id              String   @id @default(cuid())
+  jobTitle        String
+  company         String?
+  description     String
+  requirements    String?
+  salary          String?
+  location        String?
+  result          String   // "REAL" or "FAKE"
+  confidence      Float    // 0.0 to 1.0
+  riskScore       Int      // 0-100
+  redFlags        String   // JSON string of red flags array
+  greenFlags      String   // JSON string of green flags array
+  analysisDetails String   // Detailed AI analysis
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
